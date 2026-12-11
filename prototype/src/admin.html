@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChimpsForge site editor - admin wireframe</title>
+<!--FAVICON-->
+<style>/*CSS*/</style>
+</head>
+<body class="login">
+<!--LOGOSIMPLE-->
+<noscript><style>#page-home{display:block}</style><div class="wf" style="background:#ffe3cc;border-color:#f1b98a;color:#7a3a05"><b>This page needs JavaScript.</b> You are probably seeing a quick preview. Open the file in Safari or Chrome to use the full wireframe.</div></noscript>
+<div class="wf"><b>Admin wireframe</b> &middot; sample content, nothing is really saved <button id="notes-toggle" type="button">Hide notes</button> <button id="theme-toggle" type="button">Theme: Light</button></div>
+
+<!-- LOGIN -->
+<section id="v-login">
+  <div class="logbox">
+    <div class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#cf-flame"/></svg><span>CHIMPSFORGE<small>Site editor</small></span></div>
+    <h2>Sign in to edit your site</h2>
+    <form id="login-form">
+      <label class="f">Email<input type="email" value="andrew@chimpsforge.example" required></label>
+      <label class="f">Password<input type="password" value="password" required></label>
+      <button class="btn big" type="submit" style="width:100%">Sign in</button>
+      <p style="margin:14px 0 0;font-size:14px"><a href="#login" onclick="return false">Forgot your password?</a></p>
+    </form>
+    <p class="note" style="margin:18px 0 0"><b>Note:</b> the real sign-in screen depends on the CMS we pick. Most can show our logo and colours here.</p>
+  </div>
+</section>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="brand" href="#dashboard"><svg width="38" height="38" aria-hidden="true"><use href="#cf-flame"/></svg><span>CHIMPSFORGE<small>Site editor</small></span></a>
+    <nav>
+      <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+      <h4>Website content</h4>
+      <a href="#pages" data-nav="pages">Pages</a>
+      <a href="#shop" data-nav="shop">Shop items</a>
+      <a href="#projects" data-nav="projects">Signature projects</a>
+      <a href="#experiences" data-nav="experiences">Experiences</a>
+      <h4>Library</h4>
+      <a href="#media" data-nav="media">Photos</a>
+      <h4>Messages</h4>
+      <a href="#enquiries" data-nav="enquiries">Enquiries <span class="badge" id="enq-badge">3</span></a>
+      <h4>Site</h4>
+      <a href="#settings" data-nav="settings">Settings</a>
+    </nav>
+    <div class="who">Signed in as <b>Andrew Green</b><br><a href="#login" id="signout">Sign out</a></div>
+  </aside>
+
+  <div class="main">
+    <header class="bar">
+      <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+      <h1 id="title">Dashboard</h1>
+      <div class="bar-r">
+        <span class="pill" id="pending"></span>
+        <button class="btn ghost viewsite" id="viewsite" type="button">View site</button>
+        <button class="btn" id="publish" type="button">Publish</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="view" id="view-dashboard">
+        <p class="note"><b>Idea:</b> Andrew lands here. The four big buttons cover almost everything he will do week to week, so he never has to hunt through menus. Anything he changes is saved as a draft until he presses Publish.</p>
+        <h2>What would you like to do?</h2>
+        <div class="tiles">
+          <a class="tile" href="#item-new"><b>Add a shop item</b><span>New piece with photo and description</span></a>
+          <a class="tile" href="#media"><b>Add photos</b><span>Upload new work to the library</span></a>
+          <a class="tile" href="#page-edit"><b>Edit the home page</b><span>Change wording and pictures</span></a>
+          <a class="tile" href="#enquiries"><b>Read enquiries</b><span id="tile-enq">3 new messages</span></a>
+        </div>
+        <div class="g2">
+          <div class="card"><h3>Latest enquiries</h3><ul class="list" id="dash-enq"></ul><a href="#enquiries" style="font-weight:600">See all enquiries</a></div>
+          <div>
+            <div class="card"><h3>Website status</h3><p id="dash-status"></p><button class="btn small" id="dash-publish" type="button">Review and publish</button></div>
+            <div class="card"><h3>Recent changes</h3><ul class="list" id="dash-recent">
+              <li><span class="grow">Shop: Log holders photo changed</span><span class="when">Yesterday</span></li>
+              <li><span class="grow">Experiences: price updated</span><span class="when">3 days ago</span></li>
+              <li><span class="grow">Signature: Wine rack added</span><span class="when">Last week</span></li>
+            </ul></div>
+          </div>
+        </div>
+        <div class="card"><h3>To do</h3><ul class="list" id="dash-todo"></ul></div>
+      </section>
+
+      <!-- PAGES -->
+      <section class="view" id="view-pages">
+        <p class="note"><b>Idea:</b> every page on the site is listed. Andrew edits a page through a simple form, with a preview alongside. He can change wording, swap photos and switch sections on or off, but he cannot break the layout.</p>
+        <div class="tblwrap"><table class="tbl">
+          <thead><tr><th>Page</th><th class="hide-m">Address</th><th>Status</th><th class="hide-m">Last edited</th><th></th></tr></thead>
+          <tbody id="pages-body"></tbody>
+        </table></div>
+      </section>
+
+      <!-- PAGE EDIT -->
+      <section class="view" id="view-page-edit">
+        <p class="crumb"><a href="#pages">&larr; All pages</a></p>
+        <p class="note"><b>Idea:</b> the page is split into named sections that match the website. Typing updates the preview straight away. Home is shown here as the example; every page works the same way with its own sections.</p>
+        <div class="split">
+          <div>
+            <details class="sec" open><summary>1. Top of the page (hero)</summary><div class="in">
+              <span class="fl">Main photo</span>
+              <div class="photo-field" data-key="page-hero" data-img="hero-forge"><div class="thumb"></div><div class="btns"><button type="button" class="btn ghost small choose">Choose photo</button><button type="button" class="btn ghost small remove">Remove</button></div></div>
+              <div class="row2">
+                <label class="f">Heading<input type="text" id="p-h1" value="Made by Fire."></label>
+                <label class="f">Highlighted words <small>(shown in orange)</small><input type="text" id="p-em" value="Made by Hand."></label>
+              </div>
+              <label class="f">Sub-heading<input type="text" id="p-sub" value="Made Your Own."></label>
+              <span class="fl">Introduction</span>
+              <div class="tools" aria-hidden="true"><button type="button">B</button><button type="button" style="font-style:italic">I</button><button type="button">&#128279;</button></div>
+              <textarea id="p-lead" rows="4">Bespoke metalwork, unique creations and hands-on blacksmith experiences. Discover what can happen when an idea meets the forge.</textarea>
+              <p class="hint" style="margin-top:6px">Keep it to two or three sentences.</p>
+            </div></details>
+            <details class="sec"><summary>2. Commissions and Experiences blocks</summary><div class="in">
+              <h3>Bespoke Commissions</h3>
+              <div class="photo-field" data-key="page-b1" data-img="commission-sculpture"><div class="thumb"></div><div class="btns"><button type="button" class="btn ghost small choose">Choose photo</button><button type="button" class="btn ghost small remove">Remove</button></div></div>
+              <label class="f">Text<textarea rows="3">Have something special made. From garden sculptures and gates to architectural ironwork and unique pieces for your home.</textarea></label>
+              <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+              <h3>Blacksmith Experiences</h3>
+              <div class="photo-field" data-key="page-b2" data-img="experiences"><div class="thumb"></div><div class="btns"><button type="button" class="btn ghost small choose">Choose photo</button><button type="button" class="btn ghost small remove">Remove</button></div></div>
+              <label class="f">Text<textarea rows="3">Don't just buy something handmade. Come into the forge and make something yourself. Individual and two-person experiences.</textarea></label>
+            </div></details>
+            <details class="sec"><summary>3. Bring your own idea</summary><div class="in">
+              <label class="sw"><input type="checkbox" checked><span></span>Show this section</label>
+              <div class="photo-field" data-key="page-b3" data-img="own-idea"><div class="thumb"></div><div class="btns"><button type="button" class="btn ghost small choose">Choose photo</button><button type="button" class="btn ghost small remove">Remove</button></div></div>
+              <label class="f">Title<input type="text" value="Bring Your Own Idea"></label>
+              <label class="f">Text<textarea rows="3">Have an idea you've always wanted to make? Bring your sketches, photographs or just your imagination. We'll work out how to bring it to life.</textarea></label>
+            </div></details>
+            <details class="sec"><summary>4. Meet Andrew</summary><div class="in">
+              <label class="sw"><input type="checkbox" checked><span></span>Show this section</label>
+              <div class="photo-field" data-key="page-b4" data-img="andrew"><div class="thumb"></div><div class="btns"><button type="button" class="btn ghost small choose">Choose photo</button><button type="button" class="btn ghost small remove">Remove</button></div></div>
+              <label class="f">Text<textarea rows="4">ChimpsForge is a one-man workshop built around a passion for turning raw steel into something meaningful. Every commission and every experience has Andrew's personal involvement.</textarea></label>
+            </div></details>
+            <details class="sec"><summary>5. Call to action</summary><div class="in">
+              <label class="f">Heading<input type="text" value="Have an idea? Let's make it happen."></label>
+              <label class="f">Button text<input type="text" value="Get in touch with Andrew"></label>
+            </div></details>
+            <div class="actions"><button class="btn" data-save="Home page" type="button">Save draft</button><a class="btn ghost" href="#pages">Cancel</a></div>
+          </div>
+          <div class="sticky">
+            <div class="pv-wrap">
+              <div class="pv-top">Preview <span class="seg" id="seg"><button class="on" data-w="d" type="button">Desktop</button><button data-w="m" type="button">Mobile</button></span></div>
+              <div class="pv" id="pv">
+                <div class="pi" id="pv-img"></div>
+                <h3><span id="pv-h1"></span> <em id="pv-em"></em></h3>
+                <p class="ps" id="pv-sub"></p>
+                <p id="pv-lead"></p>
+              </div>
+            </div>
+            <p class="note" style="margin-top:12px"><b>Note:</b> the real preview would be the actual site page, in Bold or Soft style. This is a simplified stand-in.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOP LIST -->
+      <section class="view" id="view-shop">
+        <p class="note"><b>Idea:</b> one list for the whole collection. The arrows set the order items appear on the site, within their collection. Items with no photo are flagged. The switch hides an item without deleting it, which suits pieces that are sold or being redesigned. Price is optional: items without one show "Enquire".</p>
+        <div class="toolbar">
+          <input type="search" id="shop-q" placeholder="Search items" aria-label="Search items">
+          <select id="shop-c" aria-label="Collection"></select>
+          <span class="sp"></span>
+          <a class="btn" href="#item-new">+ Add shop item</a>
+        </div>
+        <div class="tblwrap"><table class="tbl">
+          <thead><tr><th>Order</th><th>Photo</th><th>Item</th><th class="hide-m">Collection</th><th class="hide-m">Price</th><th>On site</th><th></th></tr></thead>
+          <tbody id="shop-body"></tbody>
+        </table></div>
+        <p class="muted" id="shop-count" style="margin-top:10px;font-size:14px"></p>
+      </section>
+
+      <!-- ITEM EDIT -->
+      <section class="view" id="view-item-edit">
+        <p class="crumb"><a href="#shop">&larr; All shop items</a></p>
+        <div class="split">
+          <div class="card">
+            <h2 id="item-h">Edit shop item</h2>
+            <label class="f">Name<input type="text" id="i-name"></label>
+            <label class="f">Collection
+              <select id="i-coll"></select>
+            </label>
+            <label class="f" id="newcoll-wrap" hidden>New collection name<input type="text" id="i-newcoll" placeholder="e.g. Christmas"><small>It is created when you save this item, and appears in the Shop filter and the website.</small></label>
+            <label class="f">Short description<textarea id="i-desc" rows="3"></textarea></label>
+            <label class="f">Price <small>(optional)</small><input type="text" id="i-price" placeholder="e.g. &pound;45. Leave blank to show Enquire only"></label>
+            <span class="fl">Photos</span>
+            <div class="photo-field" data-key="item-main"><div class="thumb"></div><div class="btns"><button type="button" class="btn ghost small choose">Choose photo</button><button type="button" class="btn ghost small remove">Remove</button><small class="muted">Main photo</small></div></div>
+            <button type="button" class="btn ghost small" id="add-photo" style="margin:-4px 0 16px">+ Add another photo</button>
+            <label class="f">When someone clicks Enquire
+              <select><option>Shop enquiry (standard)</option><option>Commission (made to order)</option></select>
+            </label>
+            <label class="sw"><input type="checkbox" id="i-show" checked><span></span>Show on the website</label>
+            <div class="actions">
+              <button class="btn" id="item-save" type="button">Save draft</button>
+              <a class="btn ghost" href="#shop">Cancel</a>
+              <span class="sp"></span>
+              <button class="btn danger" id="item-del" type="button">Delete item</button>
+            </div>
+          </div>
+          <div class="sticky">
+            <div class="pv-wrap"><div class="pv-top">How it looks on the site</div>
+              <div class="pv"><div class="pcard"><div class="pi" id="ipv-img"></div><div class="pb"><h3 id="ipv-name"></h3><p id="ipv-desc"></p><p class="ps" id="ipv-price"></p><a>Enquire &rarr;</a></div></div></div>
+            </div>
+            <p class="note" style="margin-top:12px"><b>Note:</b> a price here is for display only. Customers still enquire rather than pay online, so payments can come later without redoing anything.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="view" id="view-projects">
+        <p class="note"><b>Idea:</b> each Signature project tells its story as a list of steps. The usual four are pre-filled (idea, design, forging, finished), but Andrew can rename, reorder, remove or add steps, then add a testimonial at the end.</p>
+        <div class="pgrid" id="proj-grid"></div>
+      </section>
+
+      <!-- PROJECT EDIT -->
+      <section class="view" id="view-project-edit">
+        <p class="crumb"><a href="#projects">&larr; All projects</a></p>
+        <div class="card">
+          <h2 id="proj-h">Edit project</h2>
+          <div class="row2">
+            <label class="f">Project title<input type="text" id="pr-title"></label>
+            <label class="f">One-line summary <small>(shown on the project card)</small><input type="text" id="pr-sum" value=""></label>
+          </div>
+          <span class="fl">Cover photo</span>
+          <div class="photo-field" data-key="proj-cover"><div class="thumb"></div><div class="btns"><button type="button" class="btn ghost small choose">Choose photo</button><button type="button" class="btn ghost small remove">Remove</button></div></div>
+          <label class="sw"><input type="checkbox" id="pr-feat"><span></span>Feature this project at the top of the Signature page</label>
+          <label class="sw"><input type="checkbox" id="pr-show" checked><span></span>Show on the website</label>
+        </div>
+        <h2>The story</h2>
+        <div class="steps5" id="proj-steps"></div>
+        <p style="margin-top:12px"><button class="btn ghost small" id="step-add" type="button">+ Add a step</button></p>
+        <div class="card" style="margin-top:14px">
+          <h3>Testimonial</h3>
+          <label class="f">What the customer said<textarea rows="3" id="pr-quote" placeholder="A short quote from the customer"></textarea></label>
+          <label class="f">Customer name <small>(optional)</small><input type="text" placeholder="e.g. The Smiths, Halifax"></label>
+        </div>
+        <div class="actions"><button class="btn" id="proj-save" type="button">Save draft</button><a class="btn ghost" href="#projects">Cancel</a></div>
+      </section>
+
+      <!-- EXPERIENCES -->
+      <section class="view" id="view-experiences">
+        <p class="note"><b>Idea:</b> the two experiences, the "what to expect" list and a booking calendar. Andrew marks the days he is free, and visitors pick from those days. Price and duration are still to be confirmed, so they start blank.</p>
+        <div class="g2">
+          <div class="card"><h2>Individual experience</h2>
+            <label class="f">Description<textarea rows="3">One-to-one time at the forge with Andrew. Make something to take home.</textarea></label>
+            <div class="row2"><label class="f">Duration<input type="text" placeholder="e.g. 3 hours"></label><label class="f">Price<input type="text" placeholder="e.g. &pound;120"></label></div>
+            <label class="sw"><input type="checkbox" checked><span></span>Show on the website</label>
+          </div>
+          <div class="card"><h2>Two-person experience</h2>
+            <label class="f">Description<textarea rows="3">Share the day with a partner, friend or family member.</textarea></label>
+            <div class="row2"><label class="f">Duration<input type="text" placeholder="e.g. 3 hours"></label><label class="f">Price<input type="text" placeholder="e.g. &pound;220"></label></div>
+            <label class="sw"><input type="checkbox" checked><span></span>Show on the website</label>
+          </div>
+        </div>
+        <div class="card"><h2>What to expect</h2>
+          <p class="muted" style="font-size:14px">The five steps shown on the Experiences page, in order.</p>
+          <label class="f">Step 1<input type="text" value="Welcome and safety briefing"></label>
+          <label class="f">Step 2<input type="text" value="Meet the forge and tools"></label>
+          <label class="f">Step 3<input type="text" value="Heat, hammer and shape"></label>
+          <label class="f">Step 4<input type="text" value="Finish your piece"></label>
+          <label class="f">Step 5<input type="text" value="Take it home"></label>
+        </div>
+        <div class="card"><h2>Booking</h2>
+          <label class="f">How do people book?<select id="exp-book"><option value="cal">Booking calendar (visitors pick a free day)</option><option value="enq">Send an enquiry (Andrew replies)</option></select></label>
+          <div id="cal-wrap">
+            <div class="cal-head"><button class="btn ghost small" id="cal-prev" type="button" aria-label="Previous month">&larr;</button><b id="cal-title"></b><button class="btn ghost small" id="cal-next" type="button" aria-label="Next month">&rarr;</button></div>
+            <div class="cal" id="cal"></div>
+            <p class="cal-key"><span><i class="k free"></i>You are free (click a day to switch)</span><span><i class="k booked"></i>Booked</span><span><i class="k"></i>Not available</span></p>
+            <label class="f">Experiences per day<select><option>1 booking per day</option><option>2 bookings per day</option></select></label>
+            <p class="note" style="margin-bottom:0"><b>Note:</b> bookings still arrive as enquiries first, so Andrew confirms each one. Online payment could be added to this later.</p>
+          </div>
+        </div>
+        <div class="actions"><button class="btn" data-save="Experiences" type="button">Save draft</button></div>
+      </section>
+
+      <!-- MEDIA -->
+      <section class="view" id="view-media">
+        <p class="note"><b>Idea:</b> one library for every photo. Upload once, then pick the photo wherever it is needed. Each photo has a short description, which helps visitors using screen readers and helps Google.</p>
+        <div class="split" style="grid-template-columns:minmax(0,1fr) 300px">
+          <div>
+            <div class="drop" id="drop">Drag photos here or <label>choose files<input type="file" id="file" accept="image/*" multiple></label></div>
+            <div class="toolbar"><input type="search" id="media-q" placeholder="Search photos" aria-label="Search photos"><label class="sw sm"><input type="checkbox" id="media-unused"><span></span>Show unused only</label></div>
+            <div class="media" id="media-grid"></div>
+          </div>
+          <div class="card detail sticky" id="media-detail"></div>
+        </div>
+      </section>
+
+      <!-- ENQUIRIES -->
+      <section class="view" id="view-enquiries">
+        <p class="note"><b>Idea:</b> enquiries from the contact form land here as well as in Andrew's email, so nothing gets lost. Sample people below are made up.</p>
+        <div class="inbox"><div class="inl" id="enq-list"></div><div class="emd" id="enq-detail"></div></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <p class="note"><b>Idea:</b> the things that appear on every page, so Andrew changes them in one place. This is where the Facebook and Instagram links will be filled in.</p>
+        <div class="g2">
+          <div class="card"><h2>Business details</h2>
+            <label class="f">Business name<input type="text" value="ChimpsForge"></label>
+            <label class="f">Tagline<input type="text" value="Hand forged &bull; Cleckheaton"></label>
+            <label class="f">Send enquiries to<input type="email" value="andrew@chimpsforge.example"><small>The contact form emails this address.</small></label>
+            <label class="f">Phone <small>(optional)</small><input type="tel" placeholder="Shown in the footer"></label>
+          </div>
+          <div class="card"><h2>Social media</h2>
+            <label class="f">Facebook page<input type="url" placeholder="https://www.facebook.com/..."></label>
+            <label class="f">Instagram profile<input type="url" placeholder="https://www.instagram.com/..."></label>
+            <p class="muted" style="font-size:14px">The icons in the website header link here. Leave blank to hide an icon.</p>
+          </div>
+        </div>
+        <div class="card"><h2>Look of the site</h2>
+          <div class="g3">
+            <label class="f">Style<select><option>Bold (charcoal and orange)</option><option>Soft (cream and brown)</option></select></label>
+            <label class="f">Logo<select><option>Flame chimp</option></select></label>
+            <label class="f">Footer text<input type="text" value="ChimpsForge &middot; Cleckheaton"></label>
+          </div>
+        </div>
+        <div class="card"><h2>People who can sign in</h2>
+          <div class="tblwrap"><table class="tbl"><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody>
+            <tr><td>Andrew Green</td><td>andrew@chimpsforge.example</td><td><span class="tag ok">Owner</span></td></tr>
+            <tr><td>Jason</td><td>jason@example.com</td><td><span class="tag">Administrator</span></td></tr>
+          </tbody></table></div>
+          <p style="margin-top:12px"><button class="btn ghost small" type="button" data-toast="An invite email would be sent">+ Invite someone</button></p>
+          <p class="note" style="margin-bottom:0"><b>Note:</b> an Owner can edit everything. An Editor could be limited to content, with no settings or users.</p>
+        </div>
+        <div class="actions"><button class="btn" data-save="Settings" type="button">Save settings</button></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>/*IMGS*/</script>
+<script>/*JS*/</script>
+</body>
+</html>
