@@ -128,6 +128,9 @@ body.bold{--orange:#e0610f;--char:#202428;--char2:#2a2f35;--char3:#16191c;--blin
 .bold .social{color:#fff}
 .bold .social:hover{color:var(--orange)}
 @media(max-width:800px){.top-right{gap:12px}.logo{font-size:22px}.wf{font-size:12px}}
+/* Phones: shrink the header logo so it never touches the social icons */
+@media(max-width:800px){.top{gap:16px}.top .lk .mk{width:42px;height:42px}.top .lk .wm{font-size:18px!important}}
+@media(max-width:380px){.top .lk .mk{width:38px;height:38px}.top .lk .wm{font-size:16px!important}}
 
 /* ---------- Logo system ---------- */
 .logo{display:inline-flex;align-items:center;text-decoration:none;
